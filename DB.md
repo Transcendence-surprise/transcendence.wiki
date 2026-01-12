@@ -9,3 +9,11 @@
 | password   | VARCHAR(255) | NOT NULL                       | Hashed user password            |
 | created_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()        | Account creation timestamp     |
 | updated_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()        | Last update timestamp          |
+
+# All wishes add below:
+Yes, write here what you need to store in DB!
+
+
+
+
+
