@@ -156,10 +156,11 @@ Return list of lever for Single player settings
 ]
 ```
 
-#### Errors
+#### Errors 
+
+!!! Need to think
 
 ```
-{ "ok": false, "error": "GAME_NOT_FOUND" }
 ```
 
 ### ✅ Create game
