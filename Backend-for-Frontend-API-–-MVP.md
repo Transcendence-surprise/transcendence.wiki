@@ -140,7 +140,7 @@ Returns current game state by ID
 { "ok": false, "error": "GAME_NOT_FOUND" }
 ```
 
-### ✅ Get games list in phase
+### ✅ Get single player levels
 
 ```
 GET /game/single/levels
