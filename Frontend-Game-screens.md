@@ -68,7 +68,7 @@ SinglePlayerSettings {
     [ Join Game ]
 ```
 #### -> Create Game
-Shown only if mode === "MULTI"
+- Settings screen
 
     - maxPlayers (2 | 3 | 4)
     - allow spectators: Yes / No
@@ -85,6 +85,25 @@ MultiplayerSettings {
 }
 ```
 
+- Lobby Screen (host)
+    - shows settings (read-only)
+    - Start button
+
+#### -> Join Game Screen
+    Game List
+    - filtered by settings
+    - choose one
+    - enter Lobby (player)
+
+- Lobby Screen (player)
+    - shows settings (read-only)
+    - Start button hidden or not active
+
+### Navigation
+```
+[ Back ]
+```
+
 💡 Important decision: These settings are chosen BEFORE game creation
 
 They are:
@@ -94,41 +113,6 @@ They are:
 
 Same UI → two meanings
 
-### Navigation
-```
-[ Back ]
-```
-
-Returns to Main Screen.
-
-❗ Join Game rules
-
-- Single Player
-    - ❌ Join Game button disabled or hidden
-    - Because single-player games are not joinable
-
 - Multiplayer
     - Join Game enabled
     - Settings act as filters
-
-
-
-### Next Screens (just for plan)
-
-After this screen:
-
-Create Game →
-- Lobby (host)
-    - shows settings (read-only)
-    - Start button
-
-#### -> Join Game
-    Game List
-    - filtered by settings
-    - choose one
-    - enter Lobby (player)
-
-- Lobby (player)
-    - shows settings (read-only)
-    - Start button hidden or not active
-
