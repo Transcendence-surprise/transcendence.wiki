@@ -89,7 +89,7 @@ joinGame()
 startGame()
 ```
 
-### 🔄 NORMAL FLOW
+### 🔄 Normal Flow
 
 Let’s walk one full user action.
 
