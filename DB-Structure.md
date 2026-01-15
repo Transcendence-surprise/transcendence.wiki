@@ -1,6 +1,6 @@
 ## DB transcendence
-### Tables
-#### Users
+### Tables:
+#### Table "users"
 | Column     | Type         | Constraints                    | Description                     |
 |------------|--------------|--------------------------------|---------------------------------|
 | id         | SERIAL       | PRIMARY KEY                    | Unique user identifier          |
@@ -16,10 +16,26 @@
 | id         | SERIAL       | PRIMARY KEY                    | Unique game identifier          |
 
 
+#### Table "games-played"
+
+id                  UUID (PK)
+game_state_id
+players id FK
+mode                ENUM('SINGLE', 'MULTI') NOT NULL
+level_id            VARCHAR NOT NULL
+phase               ENUM('LOBBY', 'PLAY', 'END')   NOT NULL
+board_size          INT NOT NULL
+max_players         INT 
+started_at          TIMESTAMP
+ended_at            TIMESTAMP NULL
+host_user_id        UUID NULL NOT NULL
+winner_user_ids     JSONB NULL
+
+#### Table "game_state"
+id 
 
 
-# All wishes add below:
-Yes, write here what you need to store in DB!
+table game_type
 
 
 
