@@ -205,8 +205,7 @@ GameBoard
 /profile
 /settings
 
-
-
+```
 /game                           → GameEntryRoute (choose Single/Multi)
 /gameEntryPage
     - SinglePlayerSettingsForm
@@ -223,3 +222,4 @@ GameBoard
     - If LOBBY                  → LobbyPage
     - If ENDED                  → GameResultPage
 
+```
