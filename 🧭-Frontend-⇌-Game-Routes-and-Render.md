@@ -106,13 +106,13 @@ Mode options
 → Single player
 → Multiplayer
 
-🔹 **SINGLE PLAYER FLOW**
+#####🔹 **SINGLE PLAYER FLOW**
 
-##### UI
+**UI**
 → Settings
 → [ Start Game]
 
-##### Logic
+**Logic**
 POST /game/create (mode=SINGLE)
 → backend returns game { id, phase: PLAY }
 → navigate(`/game/${id}`)
@@ -121,9 +121,9 @@ POST /game/create (mode=SINGLE)
 
 **Single game started**
 
-🔸 **MULTIPLAYER FLOW**
+#####🔸 **MULTIPLAYER FLOW**
 
-##### UI
+**UI**
 → Multiplayer
 → [ Create Game ]
 → [ Join Game ]
