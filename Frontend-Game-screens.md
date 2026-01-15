@@ -37,19 +37,12 @@ flowchart TD
 
 ✔ No lobby settings editing
 
-### Main Screen
-
-One button only:
-```
-PLAY
-```
+### PLAY on Main Screen
 
 ### After PLAY → Game Setup Screen
 
-🔹 Settings (shared for both actions)
-
 #### Mode selector
-Radio buttons or tabs:
+Buttons:
     - Single Player
     - Multiplayer
 
@@ -69,6 +62,12 @@ SinglePlayerSettings {
 ```
 - MULTIPLAYER settings
 
+    Action Buttons:
+```
+    [ Create Game ]
+    [ Join Game ]
+```
+#### -> Create Game
 Shown only if mode === "MULTI"
 
     - maxPlayers (2 | 3 | 4)
@@ -94,12 +93,6 @@ They are:
     - Used as filters when joining a game
 
 Same UI → two meanings
-
-Action Buttons:
-```
-[ Create Game ]
-[ Join Game ]
-```
 
 ### Navigation
 ```
@@ -129,8 +122,13 @@ Create Game →
     - shows settings (read-only)
     - Start button
 
-- Join Game →
+#### -> Join Game
     Game List
     - filtered by settings
     - choose one
     - enter Lobby (player)
+
+- Lobby (player)
+    - shows settings (read-only)
+    - Start button hidden or not active
+
