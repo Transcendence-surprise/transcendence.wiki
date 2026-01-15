@@ -23,7 +23,7 @@ They do NOT:
 
 ```
 /                      → HomeRoute
-/setup                 → GameSetupRoute
+/game                  → GameEntryRoute
 /game/:id              → GameRoute
 /multiplayer/lobby/:id → LobbyRoute
 ```
