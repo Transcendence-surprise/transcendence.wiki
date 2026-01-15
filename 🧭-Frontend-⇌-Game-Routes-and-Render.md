@@ -4,7 +4,7 @@
 - Pages decide what is shown.
 - Components decide how it looks.
 
-### 1️⃣ ROUTES — “Traffic controllers”
+### 1️⃣ Routes — “Traffic controllers”
 
 📍 Routes are tied to URLs
 
@@ -28,7 +28,7 @@ They do NOT:
 /multiplayer/lobby/:id → LobbyRoute
 ```
 
-### 2️⃣ PAGES — “Screens”
+### 2️⃣ Pages — “Screens”
 
 📄 Pages are full screens
 
@@ -50,7 +50,7 @@ Example pages
 - GamePage
 - LobbyPage
 
-### 3️⃣ COMPONENTS — “LEGO blocks”
+### 3️⃣ Components — “LEGO blocks”
 
 🧩 Components are reusable pieces
 
@@ -74,7 +74,7 @@ Cell
 PlayerList
 LobbyPlayerRow
 ```
-### 4️⃣ SERVICES / API — “Backend talkers”
+### 4️⃣ Services / API — “Backend talkers”
 
 📡 These:
 
@@ -146,7 +146,7 @@ User selects game with phase LOBBY
 
 🔥 Navigate(`/game/${id}`) in phase "LOBBY" shows Lobby screen!
 
-### 🎲 GAME ROUTE
+### 🎲 Game Route
 URL: /game/:id
 
 This route always loads the game, then decides what screen to show.
