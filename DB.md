@@ -10,6 +10,14 @@
 | created_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()        | Account creation timestamp     |
 | updated_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()        | Last update timestamp          |
 
+#### Game
+| Column     | Type         | Constraints                    | Description                     |
+|------------|--------------|--------------------------------|---------------------------------|
+| id         | SERIAL       | PRIMARY KEY                    | Unique game identifier          |
+
+
+
+
 # All wishes add below:
 Yes, write here what you need to store in DB!
 
