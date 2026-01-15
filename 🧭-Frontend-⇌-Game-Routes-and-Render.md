@@ -180,7 +180,7 @@ if (game.phase === "ENDED") {
 🔥 THIS is the key idea
 One route → multiple screens depending on game state
 
-### 🧱 COMPONENT RESPONSIBILITIES (VERY IMPORTANT)
+### 🧱 Components responsibilities
 GameRoute
 
 - Reads :id
