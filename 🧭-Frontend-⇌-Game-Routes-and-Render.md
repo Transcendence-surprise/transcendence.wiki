@@ -204,3 +204,22 @@ GameBoard
 /game/:gameId/spectate
 /profile
 /settings
+
+
+
+/game                           → GameEntryRoute (choose Single/Multi)
+/gameEntryPage
+    - SinglePlayerSettingsForm
+    - MultiplayerOptionPage (Create / Join)
+        - Create                → MultiplayerSettingsForm
+        - Join                  → GamesListPage
+
+/multiplayer/lobby/:id          → LobbyPage
+    - Show players, host
+    - Start Game (host only)
+
+/game/:id                       → GameRoute
+    - If PLAY                   → BoardPage
+    - If LOBBY                  → LobbyPage
+    - If ENDED                  → GameResultPage
+
