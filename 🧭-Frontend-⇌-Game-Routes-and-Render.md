@@ -198,3 +198,9 @@ GameBoard
 - Draws board
 - Handles moves
 - Renders cells
+
+🗂️ OPTIONAL (Later, Not Now)
+
+/game/:gameId/spectate
+/profile
+/settings
