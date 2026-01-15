@@ -24,7 +24,7 @@ User input → Frontend Action → Update state / send to backend → Backend va
     - useGame.ts       → orchestrates joining, starting, leaving, syncing backend state
     - useBoard.ts      → stores board & collectibles
     - usePlayer.ts     → player position, moves, collisions
-- src/game/components/ → UI rendering
+- src/components/game/ → UI rendering
     - Board.tsx        → renders 2D grid, uses board array from hook
     - Tile.tsx         → single tile, renders empty / player / collectible
     - Player.tsx       → render player, just visual
