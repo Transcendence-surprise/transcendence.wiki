@@ -1,14 +1,19 @@
 ## DB transcendence
 ### Tables:
 #### Table "users"
-| Column     | Type         | Constraints                    | Description                     |
-|------------|--------------|--------------------------------|---------------------------------|
-| id         | SERIAL       | PRIMARY KEY                    | Unique user identifier          |
-| username   | VARCHAR(32)  | UNIQUE                         | Public username                 |
-| email      | VARCHAR(32)  | NOT NULL, UNIQUE               | User email address              |
-| password   | VARCHAR(255) | NOT NULL                       | Hashed user password            |
-| created_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()        | Account creation timestamp     |
-| updated_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()        | Last update timestamp          |
+| Column     | Type         | Constraints                               | Description                     |
+|------------|--------------|-------------------------------------------|---------------------------------|
+| id         | SERIAL       | PRIMARY KEY                               | Unique user identifier          |
+| username   | VARCHAR(32)  | UNIQUE (non-null only)                    | Public username                 |
+| email      | VARCHAR(32)  | UNIQUE (non-null only), NULLABLE          | User email address              |
+| password   | VARCHAR(255) | NULLABLE                                  | Hashed user password            |
+| user_type  | VARCHAR(16)  | NOT NULL, DEFAULT 'registered'            | registered \| visitor           |
+| created_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()                   | Account creation timestamp      |
+| updated_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()                   | Last update timestamp           |
+Notes:
+- Visitors require email/password NULL.
+- Registered users require email/password NOT NULL.
+
 
 #### Game
 | Column     | Type         | Constraints                    | Description                     |
