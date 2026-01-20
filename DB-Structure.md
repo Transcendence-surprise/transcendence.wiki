@@ -1,11 +1,16 @@
-## DB transcendence
-### Tables:
-#### Table "users"
+# DB transcendence
+
+## 1. Table "users"
+Check the table:
+```bash
+ docker exec -i postgres_dev psql -U transcendence -d transcendence -c "SELECT * FROM users;"
+ ```
+
 | Column     | Type         | Constraints                               | Description                     |
 |------------|--------------|-------------------------------------------|---------------------------------|
 | id         | SERIAL       | PRIMARY KEY                               | Unique user identifier          |
 | username   | VARCHAR(32)  | UNIQUE (non-null only)                    | Public username                 |
-| email      | VARCHAR(32)  | UNIQUE (non-null only), NULLABLE          | User email address              |
+| email      | VARCHAR(254) | UNIQUE (non-null only), NULLABLE          | User email address              |
 | password   | VARCHAR(255) | NULLABLE                                  | Hashed user password            |
 | user_type  | VARCHAR(16)  | NOT NULL, DEFAULT 'registered'            | registered \| visitor           |
 | created_at | TIMESTAMPTZ  | NOT NULL, DEFAULT now()                   | Account creation timestamp      |
@@ -13,36 +18,50 @@
 Notes:
 - Visitors require email/password NULL.
 - Registered users require email/password NOT NULL.
+- Indexes: users_pkey, users_email_unique_not_null, users_username_key.
 
+## 2. Table "games"
 
-#### Game
-| Column     | Type         | Constraints                    | Description                     |
-|------------|--------------|--------------------------------|---------------------------------|
-| id         | SERIAL       | PRIMARY KEY                    | Unique game identifier          |
+Check the table: 
+```bash
+ docker exec -i postgres_dev psql -U transcendence -d transcendence -c "SELECT * FROM games;"
+ ```
+| Column          | Type         | Constraints                                  | Description                     |
+|-----------------|--------------|----------------------------------------------|---------------------------------|
+| id              | SERIAL       | PRIMARY KEY                                  | Unique game identifier          |
+| type            | VARCHAR(8)   | CHECK IN ('SINGLE','MULTI')                  | Game type                       |
+| num_collectables| INTEGER      | NOT NULL                                     | Collectibles per game           |
+| num_players     | INTEGER      | NOT NULL                                     | Number of players               |
+| level           | SMALLINT     | CHECK IN (1, 2)                              | Level id                        |
+| phase           | VARCHAR(8)   | CHECK IN ('LOBBY','PLAY','END')              | Game phase                      |
+| board_size      | INTEGER      | NOT NULL                                     | Board size                      |
+| host_user_id    | INTEGER      | FK → users(id)                               | Host user id                    |
+| winner_user_id  | INTEGER      | FK → users(id), NULLABLE                     | Winner user id                  |
+| started_at      | TIMESTAMPTZ  | NULLABLE                                     | Game start time                 |
+| ended_at        | TIMESTAMPTZ  | NULLABLE                                     | Game end time                   |
+| created_at      | TIMESTAMPTZ  | NOT NULL, DEFAULT now()                      | Game creation time              |
+| updated_at      | TIMESTAMPTZ  | NOT NULL, DEFAULT now()                      | Last update time                |
 
+Notes:
+- Player membership is stored in `game_players`.
+- Indexes: games_pkey, games_host_user_id_idx, games_phase_idx, games_winner_user_id_idx.
 
-#### Table "games-played"
+## 3. Table "game_players"
 
-id                  UUID (PK)
-game_state_id
-players id FK
-mode                ENUM('SINGLE', 'MULTI') NOT NULL
-level_id            VARCHAR NOT NULL
-phase               ENUM('LOBBY', 'PLAY', 'END')   NOT NULL
-board_size          INT NOT NULL
-max_players         INT 
-started_at          TIMESTAMP
-ended_at            TIMESTAMP NULL
-host_user_id        UUID NULL NOT NULL
-winner_user_ids     JSONB NULL
+Check the table:
+```bash
+ docker exec -i postgres_dev psql -U transcendence -d transcendence -c "SELECT * FROM game_players;"
+```
+| Column    | Type        | Constraints                                      | Description                     |
+|-----------|-------------|--------------------------------------------------|---------------------------------|
+| id        | SERIAL      | PRIMARY KEY                                      | Unique row identifier           |
+| game_id   | INTEGER     | FK → games(id), NOT NULL                         | Game identifier                 |
+| user_id   | INTEGER     | FK → users(id), NOT NULL                         | User identifier                 |
+| joined_at | TIMESTAMPTZ | NOT NULL, DEFAULT now()                          | When user joined the game       |
 
-#### Table "game_state"
-id 
-
-
-table game_type
-
-
+Notes:
+- Unique (game_id, user_id) ensures no duplicate players per game.
+- Indexes: game_players_pkey, game_players_game_id_idx, game_players_game_user_unique, game_players_user_id_idx.
 
 
 
