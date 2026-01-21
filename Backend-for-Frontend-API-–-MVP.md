@@ -232,12 +232,12 @@ If NOT in any game:
 ```
 
 If in game:
-
+```
 {
   "ok": false,
   "gameId": "game-123"
 }
-
+```
 #### Errors
 
 ```
