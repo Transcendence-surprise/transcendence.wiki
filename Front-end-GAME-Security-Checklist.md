@@ -5,7 +5,7 @@
 - Use token-based authentication (JWT) or session.
 - Every request must include user identity.
 
-### ✅ Authorization (Big one!)
+### ✅ Authorization
 
 - Check that the user is allowed to do the action.
 
