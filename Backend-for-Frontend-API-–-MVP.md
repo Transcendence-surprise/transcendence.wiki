@@ -157,10 +157,94 @@ Return list of lever for Single player settings
 ```
 
 #### Errors 
+None, return list or empty list.
 
-!!! Need to think
+
+### ✅ Get multiplayers game in phase LOBBY or PLAY
 
 ```
+GET /game/multi/games
+```
+Returns current game state by ID
+
+#### Response
+
+```
+[
+  {
+    "id": "game-123",
+    "hostId": "user-abc",
+    "phase": "LOBBY",
+    "players": 2,
+    "maxPlayers": 4,
+    "allowSpectators": true,
+    "boardSize": 7,
+    "collectiblesPerPlayer": 5
+  },
+  {
+    "id": "game-456",
+    "hostId": "user-xyz",
+    "phase": "PLAY",
+    "players": 4,
+    "maxPlayers": 4,
+    "allowSpectators": false,
+    "boardSize": 9,
+    "collectiblesPerPlayer": 3
+  }
+]
+
+```
+
+#### Errors
+None, return list or empty list.
+
+### ✅ Check user
+
+Check if user already present in any game with phase LOBBY or PLAY
+
+```
+/game/check-player/:playerId
+```
+
+#### Request
+
+```
+{
+  "playerId": "user123"
+}
+```
+
+#### Backend does
+
+- Check if player in
+    - single player game
+    - multiplayer game phase LOBBY
+    - multiplayer game phase PLAY
+
+#### Response
+
+If NOT in any game:
+
+```
+{
+  "ok": true
+}
+```
+
+If in game:
+
+{
+  "ok": false,
+  "gameId": "game-123"
+}
+
+#### Errors
+
+```
+{
+  "ok": false,
+  "error": "PLAYER_NOT_FOUND"
+}
 ```
 
 ### ✅ Create game
