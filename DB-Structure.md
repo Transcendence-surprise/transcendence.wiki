@@ -1,5 +1,7 @@
 # DB transcendence
 
+[Click HERE TO SEE Schema DB](https://drawsql.app/teams/ilias-team-10/diagrams/transcendence-db)
+
 ## 1. Table "users"
 Check the table:
 ```bash
